@@ -34,5 +34,17 @@ jobs:
             "for (p in c('shiny', 'shinyjs', 'tidyverse', 'shinyWidgets', 'DT', 'packcircles', 'glue', 'httr')) stopifnot(requireNamespace(p, quietly = TRUE)); stopifnot(exists('recode_values', asNamespace('dplyr')))"
       - name: Install Vercel CLI
         run: npm install --global vercel@58.9.0
+      - name: Check Vercel upload files
+        run: |
+          vercel deploy --dry --json --non-interactive | node -e '
+            const fs = require("node:fs");
+            const result = JSON.parse(fs.readFileSync(0, "utf8"));
+            const expected = ["Dockerfile", "parkrunmutuals/app.R", "parkrunmutuals/bubbles.R", "parkrunmutuals/supabase-storage.R"].sort();
+            const actual = result.files.map(file => file.path.replaceAll("\\", "/")).sort();
+            if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+              console.error("Unexpected Vercel upload files:", actual);
+              process.exit(1);
+            }
+          '
       - name: Deploy production
         run: vercel deploy --prod --yes
