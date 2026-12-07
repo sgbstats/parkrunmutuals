@@ -1,0 +1,6 @@
+*
+!parkrunmutuals/
+parkrunmutuals/*
+!parkrunmutuals/app.R
+!parkrunmutuals/bubbles.R
+!parkrunmutuals/supabase-storage.R

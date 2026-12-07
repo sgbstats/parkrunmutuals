@@ -1,5 +1,40 @@
 # parkrunmutuals
 
+## Deploy to Vercel with Docker
+
+The GitHub Actions workflow builds and checks the Docker image on pushes to
+`main` and on manual runs from `main`. It then deploys the same source and
+Dockerfile to Vercel, which **builds its own image**; the Actions image is not
+pushed to Vercel or deployed directly. Disable automatic Git deployments for
+this project to avoid duplicate deployments.
+
+1. Create a Vercel project for this repository with its root directory at the
+   repository root and the **Container** framework preset. Vercel's container
+   runtime is in beta. Enable Fluid Compute for WebSockets.
+2. In Vercel project settings, add `SUPABASE_API_KEY` as a sensitive production
+   environment variable using a server-side key with read access to the private
+   bucket. Set `SUPABASE_URL` and `PARKRUNMUTUALS_SUPABASE_BUCKET` if the
+   defaults below do not apply. Ensure the current bundle has been published
+   before starting the app. Do not put credentials in the image or Git.
+3. Run `vercel login` and `vercel link` in the repository root. Add the `orgId`
+   and `projectId` from `.vercel\project.json` as GitHub Actions repository
+   secrets named `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. Create a Vercel
+   access token and add it as the `VERCEL_TOKEN` repository secret.
+4. Merge these changes into `main`, or select **Deploy container to Vercel**
+   under GitHub Actions and run it on `main`. The deployment URL and build
+   output appear in the workflow log and Vercel dashboard. Verify the app loads
+   and its interactive controls work before directing users to it.
+
+The app loads the bundle from Supabase on each container startup. Vercel
+instances scale down and WebSockets have a maximum duration; disconnected Shiny
+sessions can lose their state. The runtime can route new requests to different
+instances, so verify plots and other session-dependent features on a real
+deployment before relying on it. See Vercel's
+[container runtime](https://vercel.com/docs/functions/runtimes/container) and
+[WebSocket limits](https://vercel.com/docs/functions/websockets). The R image
+can also be large; check the current Vercel Function and image size limits if
+the deployment is rejected.
+
 ## Supabase data storage
 
 Runtime data is stored in the existing Supabase **Storage** bucket, not committed
