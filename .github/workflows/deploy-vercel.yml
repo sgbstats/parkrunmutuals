@@ -1,0 +1,38 @@
+name: Deploy container to Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build container
+        run: docker build --tag parkrunmutuals:${{ github.sha }} .
+      - name: Check container dependencies
+        run: |
+          docker run --rm parkrunmutuals:${{ github.sha }} Rscript -e \
+            "for (p in c('shiny', 'shinyjs', 'tidyverse', 'shinyWidgets', 'DT', 'packcircles', 'glue', 'httr')) stopifnot(requireNamespace(p, quietly = TRUE)); stopifnot(exists('recode_values', asNamespace('dplyr')))"
+      - name: Install Vercel CLI
+        run: npm install --global vercel@58.9.0
+      - name: Deploy production
+        run: vercel deploy --prod --yes

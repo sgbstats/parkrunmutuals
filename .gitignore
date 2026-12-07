@@ -37,6 +37,7 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 .secrets
+.vercel/
 
 junk/
 credentials.json
