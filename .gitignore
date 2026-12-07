@@ -52,3 +52,5 @@ sankey_plots/
 /*.RDa
 /parkrunmutuals/*.RDa
 /error_log.txt
+.vercel
+.env*
