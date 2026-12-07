@@ -28,7 +28,8 @@ this project to avoid duplicate deployments.
 The app loads the bundle from Supabase on each container startup. Vercel
 instances scale down and WebSockets have a maximum duration; disconnected Shiny
 sessions can lose their state. The runtime can route new requests to different
-instances, so verify plots and other session-dependent features on a real
+instances, so the container registers Shiny's static assets before serving
+requests. Verify plots and other session-dependent features on a real
 deployment before relying on it. See Vercel's
 [container runtime](https://vercel.com/docs/functions/runtimes/container) and
 [WebSocket limits](https://vercel.com/docs/functions/websockets). The R image

@@ -39,7 +39,7 @@ jobs:
           vercel deploy --dry --json --non-interactive | node -e '
             const fs = require("node:fs");
             const result = JSON.parse(fs.readFileSync(0, "utf8"));
-            const expected = ["Dockerfile", "parkrunmutuals/app.R", "parkrunmutuals/bubbles.R", "parkrunmutuals/supabase-storage.R"].sort();
+            const expected = ["Dockerfile", "parkrunmutuals/app.R", "parkrunmutuals/bubbles.R", "parkrunmutuals/startup.R", "parkrunmutuals/supabase-storage.R"].sort();
             const actual = result.files.map(file => file.path.replaceAll("\\", "/")).sort();
             if (JSON.stringify(actual) !== JSON.stringify(expected)) {
               console.error("Unexpected Vercel upload files:", actual);

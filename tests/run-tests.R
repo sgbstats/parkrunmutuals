@@ -1,3 +1,4 @@
+source("tests/test-shiny-startup.R")
 source("tests/test-supabase-storage.R")
 source("tests/test-supabase-cache.R")
 source("tests/test-supabase-integration.R")

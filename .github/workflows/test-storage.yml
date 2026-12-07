@@ -19,6 +19,7 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: |
+            any::shiny
             any::tidyverse
             any::httr
             any::jsonlite
