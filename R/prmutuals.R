@@ -183,7 +183,7 @@ publish_prmutuals <- function(
   on.exit(unlink(bundle_path), add = TRUE)
   save(
     all_results, runners, parkruns, date, events_done, names_ids, names_all,
-    distance, parkruns_list, file = bundle_path
+    distance, parkruns_list, file = bundle_path, compress = "xz"
   )
   load_parkrunmutuals_bundle(bundle_path)
   cache_save(all_parkruns, file = "data/all_parkruns.RDa", config = config)

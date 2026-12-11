@@ -32,6 +32,7 @@ with_fake_supabase({
   }
   run()
   first_bundle <- store$objects[["parkrunmutuals/data.RDa"]]
+  stopifnot(identical(first_bundle[1:6], as.raw(c(253, 55, 122, 88, 90, 0))))
   # A new invocation represents a second machine: no local result files are used.
   run()
   stopifnot(
